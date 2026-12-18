@@ -1,563 +1,1021 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anish Raj — Mechanical Engineering Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anish Raj — Mechanical engineering, robotics, and design portfolio.">
+  <title>Anish Raj — Engineering Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f7f7f5;
-      --ink: #141414;
-      --muted: #5c5c5c;
-      --border: #e5e5e0;
-      --accent: #0f4c81;
-      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --paper: #f3f1eb;
+      --ink: #20231f;
+      --muted: #777970;
+      --line: #d6d4ca;
+      --accent: #d9ff55;
+      --blue: #385bff;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+      --max: 1160px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
+      margin: 0;
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 980px;
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
       margin: 0 auto;
-      padding: 0 24px;
     }
 
-    /* Navigation */
-    header {
+    .mono {
+      font: 11px var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    /* NAVIGATION */
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
+      z-index: 20;
+      background: rgba(243,241,235,.92);
+      backdrop-filter: blur(14px);
     }
 
-    .nav-inner {
+    .nav {
+      height: 66px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      height: 64px;
+      justify-content: space-between;
     }
 
     .brand {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.01em;
+      font: 700 20px var(--display);
+      letter-spacing: -.07em;
     }
 
-    nav {
+    .brand span { color: var(--blue); }
+
+    .navlinks {
       display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: var(--ink);
-    }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 32px;
-    }
-
-    /* 1. Hero with Photo */
-    .hero {
-      padding: 80px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 56px;
+      gap: 28px;
       align-items: center;
     }
 
-    h1 {
-      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 16px;
+    .navlinks a {
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #55584f;
     }
 
-    .hero-subtitle {
-      font-size: 1.05rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 16px;
+    .navlinks a:hover { color: var(--blue); }
+
+    .menu {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 8px 11px;
     }
 
-    .hero-bio {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 52ch;
-      margin-bottom: 28px;
+    /* HERO */
+
+    .hero {
+      padding: 86px 0 54px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 48px;
+      align-items: end;
     }
 
-    .hero-actions {
+    .eyebrow {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      margin-bottom: 24px;
     }
 
-    .btn {
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 6px;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--ink);
-      transition: background 0.15s ease, border-color 0.15s ease;
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: inline-block;
     }
 
-    .btn:hover {
-      background: var(--surface);
-      border-color: #c9c9c2;
+    h1 {
+      font: 500 clamp(52px, 8vw, 104px)/.94 var(--display);
+      letter-spacing: -.085em;
+      margin: 0;
+      max-width: 760px;
     }
 
-    .btn-primary {
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.4px var(--ink);
+    }
+
+    .hero-copy {
+      padding-bottom: 7px;
+      max-width: 350px;
+    }
+
+    .hero-copy p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #5e6159;
+      margin: 0 0 24px;
+    }
+
+    .pilllink {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding: 12px 15px;
       background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
+      color: white;
+      font: 11px var(--mono);
+      text-transform: uppercase;
     }
 
-    .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+    .pilllink span {
+      color: var(--accent);
+      font-size: 16px;
     }
 
-    .hero-photo-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 12px;
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    /* ENGINEERING GRAPHIC */
+
+    .hero-visual {
+      margin: 0 auto 64px;
+      height: 370px;
+      background: #242922;
+      position: relative;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      color: white;
     }
 
-    .hero-photo {
+    .hero-visual:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .hero-visual:after {
+      content: "";
+      position: absolute;
+      width: 410px;
+      height: 410px;
+      border: 1px solid rgba(217,255,85,.6);
+      border-radius: 50%;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%,-50%);
+      box-shadow:
+        0 0 0 42px rgba(217,255,85,.035),
+        0 0 0 84px rgba(217,255,85,.025);
+    }
+
+    .schematic {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .schematic svg {
+      width: min(62%,430px);
+      overflow: visible;
+    }
+
+    .visual-label {
+      position: absolute;
+      z-index: 2;
+      font: 10px var(--mono);
+      color: #c7cbbd;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .visual-label.tl { top: 22px; left: 24px; }
+    .visual-label.br {
+      bottom: 22px;
+      right: 24px;
+      text-align: right;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      border-top: 1px solid var(--line);
+      padding: 18px 0 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font: 500 clamp(30px,4vw,48px)/1 var(--display);
+      letter-spacing: -.065em;
+    }
+
+    .section-head .mono { color: var(--muted); }
+
+    /* PROJECTS */
+
+    .projects { padding-bottom: 100px; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 22px;
+    }
+
+    .project { display: block; min-width: 0; }
+
+    .project-image {
+      aspect-ratio: 1.48;
+      background: #d9d8d0;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .project-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
     }
 
-    /* 2. Experience */
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
+    .project:hover .project-image img { transform: scale(1.045); }
 
-    .exp-item {
+    .placeholder {
+      width: 100%;
+      height: 100%;
       display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 24px;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .exp-date {
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding-top: 2px;
+    .placeholder:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(32,35,31,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(32,35,31,.09) 1px,transparent 1px);
+      background-size: 22px 22px;
     }
 
-    .exp-role {
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 2px;
+    .placeholder svg {
+      width: 58%;
+      max-height: 80%;
+      position: relative;
+      z-index: 1;
     }
 
-    .exp-org {
-      font-size: 0.92rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
+    .p1 { background: #c7d0c5; }
+    .p2 { background: #d6d1c5; }
+    .p3 { background: #c6cbd2; }
+    .p4 { background: #d7c7b7; }
 
-    .exp-desc {
-      font-size: 0.95rem;
-      color: #3a3a3a;
-      max-width: 62ch;
-    }
-
-    /* 3. Projects */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .project-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      background: var(--bg);
+    .project-info {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 16px;
+      padding-top: 13px;
+      align-items: start;
     }
 
-    .project-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    .project-info h3 {
+      margin: 0 0 5px;
+      font: 500 22px var(--display);
+      letter-spacing: -.045em;
     }
 
-    .project-meta {
-      font-size: 0.8rem;
+    .project-info p {
+      margin: 0;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 8px;
     }
 
-    .project-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
-    }
-
-    .project-desc {
-      font-size: 0.93rem;
-      color: #444;
-      margin-bottom: 18px;
+    .project-num {
+      font: 11px var(--mono);
+      color: var(--muted);
     }
 
     .tags {
       display: flex;
+      gap: 7px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
+      margin-top: 12px;
     }
 
     .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 5px 8px;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      color: #696c63;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: #e8e6de;
+      padding: 78px 0 84px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 70px;
+    }
+
+    .about h2 {
+      font: 500 clamp(38px,5vw,62px)/.98 var(--display);
+      letter-spacing: -.07em;
+      margin: 0;
+    }
+
+    .about-copy { max-width: 650px; }
+
+    .about-copy p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #565950;
+      margin: 0 0 18px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .principle {
+      border-top: 1px solid #c9c7be;
+      padding-top: 12px;
+    }
+
+    .principle b {
+      display: block;
+      font: 500 18px var(--display);
+      margin-bottom: 6px;
+    }
+
+    .principle span {
       color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
     }
 
-    /* 4. Philosophy */
-    .philosophy {
-      background: var(--surface);
-      border-bottom: none;
+    /* EXPERIENCE */
+
+    .details { padding: 76px 0; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
     }
 
-    .philosophy-quote {
-      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      max-width: 28ch;
-      margin-bottom: 20px;
+    .detail h3 {
+      font: 500 26px var(--display);
+      letter-spacing: -.05em;
+      margin: 0 0 22px;
     }
 
-    .philosophy-text {
-      font-size: 1rem;
-      color: #3a3a3a;
-      max-width: 64ch;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-    }
-
-    .footer-inner {
+    .detail-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      font-size: 13px;
     }
 
-    .footer-links {
+    .detail-row span:last-child {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 72px 0 28px;
+    }
+
+    .contact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      padding-bottom: 55px;
+    }
+
+    .contact h2 {
+      font: 500 clamp(42px,7vw,82px)/.95 var(--display);
+      letter-spacing: -.08em;
+      margin: 0;
+      max-width: 700px;
+    }
+
+    .contact h2 span { color: var(--accent); }
+
+    .contact-links {
       display: flex;
       gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid #454940;
+      padding: 18px 0;
     }
 
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
+    .contact-links a {
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      color: #d5d7cf;
     }
 
-    .footer-links a:hover {
-      color: var(--ink);
+    .contact-links a:hover { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid #454940;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      color: #9b9e94;
+      font: 10px var(--mono);
+      text-transform: uppercase;
     }
 
-    /* Responsive */
-    @media (max-width: 780px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* MOBILE */
+
+    @media (max-width:760px) {
+      .wrap { width: min(100% - 32px,var(--max)); }
+      .nav { height: 60px; }
+      .menu { display: block; }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 18px 24px;
+        flex-direction: column;
+        align-items: flex-start;
       }
 
-      .hero-photo-wrap {
-        max-width: 340px;
-        order: -1;
+      .navlinks.open { display: flex; }
+
+      .hero {
+        padding: 62px 0 42px;
+        grid-template-columns: 1fr;
+        gap: 28px;
       }
 
-      .exp-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
+      .hero-copy { max-width: 500px; }
+
+      .hero-visual {
+        height: 280px;
+        margin-bottom: 55px;
       }
 
       .project-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
       }
 
-      section {
-        padding: 56px 0;
+      .about { padding: 58px 0; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
       }
+
+      .principles { grid-template-columns: 1fr; }
+      .details { padding: 58px 0; }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .contact-top { display: block; }
+      .contact-top .pilllink { margin-top: 28px; }
+
+      footer {
+        gap: 14px;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav-inner">
-      <a href="#home" class="brand">Anish Raj</a>
-      <nav>
-        <a href="#experience">Experience</a>
+
+  <!-- NAVIGATION -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top">AR<span>.</span></a>
+
+      <button class="menu" id="menuButton" aria-label="Toggle navigation">
+        MENU +
+      </button>
+
+      <nav class="navlinks" id="navlinks">
         <a href="#projects">Projects</a>
-        <a href="#philosophy">Philosophy</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact ↗</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- 1. Hero with Photo -->
-    <section id="home" class="hero">
-      <div class="container hero-grid">
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow mono">
+          <i class="dot"></i>
+          Mechanical Engineering · Purdue University
+        </div>
+
+        <h1>
+          Ideas into<br>
+          <span class="outline">engineered</span><br>
+          systems.
+        </h1>
+
+        <div class="hero-meta">
+          <span>Robotics</span>
+          <span>Mechanical design</span>
+          <span>Controls</span>
+          <span>Prototyping</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p>
+          I'm Anish Raj, a mechanical engineering student interested
+          in building thoughtful machines and intelligent systems.
+          I enjoy working across mechanical design, robotics,
+          controls, and hands-on experimentation.
+        </p>
+
+        <a class="pilllink" href="#projects">
+          Explore selected work <span>↘</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ENGINEERING GRAPHIC -->
+    <section class="wrap hero-visual">
+      <div class="visual-label tl">
+        Personal engineering archive / 2026
+      </div>
+
+      <div class="schematic">
+        <svg viewBox="0 0 500 300" fill="none">
+          <circle cx="250" cy="150" r="104"
+            stroke="#D9FF55" stroke-width="1.4"/>
+          <circle cx="250" cy="150" r="76"
+            stroke="#D9FF55" stroke-opacity=".55"
+            stroke-dasharray="4 7"/>
+          <circle cx="250" cy="150" r="16" fill="#D9FF55"/>
+
+          <path d="M250 31V269M131 150H369
+            M166 66L334 234M334 66L166 234"
+            stroke="#D9FF55" stroke-opacity=".65"/>
+
+          <path d="M250 150L344 95L393 95"
+            stroke="#D9FF55" stroke-width="1.5"/>
+
+          <path d="M250 150L156 205L91 205"
+            stroke="#D9FF55" stroke-width="1.5"/>
+
+          <circle cx="344" cy="95" r="4" fill="#D9FF55"/>
+          <circle cx="156" cy="205" r="4" fill="#D9FF55"/>
+
+          <path d="M393 88V102M91 198V212"
+            stroke="#D9FF55"/>
+
+          <rect x="228" y="128" width="44" height="44"
+            stroke="#D9FF55" transform="rotate(45 250 150)"/>
+        </svg>
+      </div>
+
+      <div class="visual-label br">
+        Concept / mechanism study<br>
+        01 — 04 / selected projects
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="wrap projects" id="projects">
+      <div class="section-head">
         <div>
-          <div class="hero-subtitle">Purdue University · Mechanical Engineering</div>
-          <h1>Hi, I'm Anish Raj.</h1>
-          <p class="hero-bio">
-            I design mechanical systems, robotics hardware, and simulation-driven prototypes.
-            I care about understanding the physics behind every part—taking ideas from
-            first-principles analysis and parametric CAD through testing and iteration.
+          <div class="mono" style="margin-bottom:12px">01 / Selected work</div>
+          <h2>Projects & explorations</h2>
+        </div>
+        <div class="mono">2023 — 2026</div>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- PROJECT 1 -->
+        <a class="project reveal" href="#contact">
+          <div class="project-image">
+            <div class="placeholder p1">
+              <svg viewBox="0 0 420 260" fill="none">
+                <rect x="58" y="100" width="304" height="94"
+                  rx="5" stroke="#26352C" stroke-width="3"/>
+                <circle cx="132" cy="147" r="46"
+                  stroke="#26352C" stroke-width="7"/>
+                <circle cx="132" cy="147" r="15" fill="#26352C"/>
+                <circle cx="290" cy="147" r="46"
+                  stroke="#26352C" stroke-width="7"/>
+                <circle cx="290" cy="147" r="15" fill="#26352C"/>
+                <path d="M178 147H244M82 194V215M338 194V215"
+                  stroke="#26352C" stroke-width="4"/>
+                <path d="M58 80H362M80 72V88M340 72V88"
+                  stroke="#26352C" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>PMSM Dynamometer</h3>
+              <p>Motor characterization & test platform</p>
+              <div class="tags">
+                <span class="tag">Motor control</span>
+                <span class="tag">Testing</span>
+              </div>
+            </div>
+            <span class="project-num">01 ↗</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 2 -->
+        <a class="project reveal" href="#contact">
+          <div class="project-image">
+            <div class="placeholder p2">
+              <svg viewBox="0 0 420 260" fill="none">
+                <circle cx="210" cy="130" r="91"
+                  stroke="#453E32" stroke-width="3"/>
+                <circle cx="210" cy="130" r="65"
+                  stroke="#453E32" stroke-width="3"
+                  stroke-dasharray="9 5"/>
+                <circle cx="210" cy="130" r="28"
+                  stroke="#453E32" stroke-width="3"/>
+                <circle cx="210" cy="39" r="12" fill="#453E32"/>
+                <circle cx="274" cy="65" r="12" fill="#453E32"/>
+                <circle cx="301" cy="130" r="12" fill="#453E32"/>
+                <circle cx="274" cy="195" r="12" fill="#453E32"/>
+                <circle cx="210" cy="221" r="12" fill="#453E32"/>
+                <circle cx="146" cy="195" r="12" fill="#453E32"/>
+                <circle cx="119" cy="130" r="12" fill="#453E32"/>
+                <circle cx="146" cy="65" r="12" fill="#453E32"/>
+                <path d="M210 130L249 95"
+                  stroke="#453E32" stroke-width="5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Cycloidal Gearbox</h3>
+              <p>Compact mechanical reduction system</p>
+              <div class="tags">
+                <span class="tag">CAD</span>
+                <span class="tag">Mechanisms</span>
+              </div>
+            </div>
+            <span class="project-num">02 ↗</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 3 -->
+        <a class="project reveal" href="#contact">
+          <div class="project-image">
+            <div class="placeholder p3">
+              <svg viewBox="0 0 420 260" fill="none">
+                <path d="M86 177L164 91L244 91L323 177"
+                  stroke="#29384A" stroke-width="9"
+                  stroke-linecap="round"/>
+                <path d="M164 91L164 181M244 91L244 181"
+                  stroke="#29384A" stroke-width="7"/>
+                <path d="M86 177H323"
+                  stroke="#29384A" stroke-width="5"/>
+                <circle cx="111" cy="190" r="25"
+                  stroke="#29384A" stroke-width="7"/>
+                <circle cx="299" cy="190" r="25"
+                  stroke="#29384A" stroke-width="7"/>
+                <path d="M164 91L202 52L244 91"
+                  stroke="#29384A" stroke-width="5"/>
+                <path d="M202 52V25"
+                  stroke="#29384A" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Autonomous Aircraft Landing Gear</h3>
+              <p>Retractable mechanism design & integration</p>
+              <div class="tags">
+                <span class="tag">Mechanisms</span>
+                <span class="tag">Aerospace</span>
+              </div>
+            </div>
+            <span class="project-num">03 ↗</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 4 -->
+        <a class="project reveal" href="#contact">
+          <div class="project-image">
+            <div class="placeholder p4">
+              <svg viewBox="0 0 420 260" fill="none">
+                <path d="M102 181L132 89L288 89L318 181L102 181Z"
+                  stroke="#4B382C" stroke-width="5"/>
+                <path d="M132 89L173 54H248L288 89"
+                  stroke="#4B382C" stroke-width="5"/>
+                <circle cx="147" cy="190" r="24"
+                  stroke="#4B382C" stroke-width="7"/>
+                <circle cx="273" cy="190" r="24"
+                  stroke="#4B382C" stroke-width="7"/>
+                <path d="M170 111H250V154H170Z"
+                  stroke="#4B382C" stroke-width="4"/>
+                <path d="M210 111V154M170 132H250"
+                  stroke="#4B382C" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>VEX Robotics</h3>
+              <p>Competitive robot design & fabrication</p>
+              <div class="tags">
+                <span class="tag">Robotics</span>
+                <span class="tag">Fabrication</span>
+              </div>
+            </div>
+            <span class="project-num">04 ↗</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+
+        <div>
+          <div class="mono" style="margin-bottom:18px">02 / About</div>
+          <h2>Curiosity,<br>made tangible.</h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            I'm currently studying Mechanical Engineering at
+            Purdue University. I'm drawn to projects where physical
+            systems, electronics, and software come together to
+            solve real problems.
           </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="https://github.com/anish-raj-design" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
-            <a href="mailto:raj98@purdue.edu" class="btn">Email</a>
-          </div>
-        </div>
 
-        <div class="hero-photo-wrap">
-          <!-- Replace assets/headshot.jpg with your own photo -->
-          <img
-            src="assets/headshot.jpg"
-            alt="Portrait of Anish Raj"
-            class="hero-photo"
-          />
-        </div>
-      </div>
-    </section>
+          <p>
+            From designing mechanisms in CAD to building and
+            testing electromechanical systems, I enjoy the process
+            of taking an idea from an initial concept to a working
+            prototype. I'm especially interested in human-assistive
+            robotics, controls, and the engineering behind reliable
+            machines.
+          </p>
 
-    <!-- 2. Experience -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-label">Experience</div>
-        <h2>Where I've Built</h2>
-
-        <div class="exp-list">
-          <div class="exp-item">
-            <div class="exp-date">Fall 2026 – Present</div>
-            <div>
-              <div class="exp-role">Undergraduate Researcher — Dynamometer &amp; Drivetrain</div>
-              <div class="exp-org">Purdue VIP · Powertrains &amp; Autonomous Vehicular Engineering</div>
-              <p class="exp-desc">
-                Developing an active-load motor characterization dynamometer bench using coupled
-                Teknic servo motors, GaN inverters, and a TI C2000 microcontroller. Integrating a
-                4-inch cycloidal gearbox to measure torque, speed, and mechanical efficiency in 3D.
-              </p>
+          <div class="principles">
+            <div class="principle">
+              <b>01 / Design</b>
+              <span>Translate requirements into thoughtful mechanical systems.</span>
             </div>
-          </div>
 
-          <div class="exp-item">
-            <div class="exp-date">Fall 2026 – Present</div>
-            <div>
-              <div class="exp-role">Mechanical Team Member — Landing Gear</div>
-              <div class="exp-org">Purdue Aerial Robotics Team</div>
-              <p class="exp-desc">
-                Designing a parametric 3D-folding retractable landing gear mechanism in Onshape,
-                incorporating trailing links, struts, overcenter locking, and touchdown dampening
-                geometry positioned aft of the center of gravity.
-              </p>
+            <div class="principle">
+              <b>02 / Build</b>
+              <span>Prototype, fabricate, assemble, and iterate.</span>
             </div>
-          </div>
 
-          <div class="exp-item">
-            <div class="exp-date">High School</div>
-            <div>
-              <div class="exp-role">Mechanical Designer &amp; Builder</div>
-              <div class="exp-org">VEX Robotics · Barcbots 11101</div>
-              <p class="exp-desc">
-                Engineered competition robot subsystems including a compact C-channel odometry
-                pod with custom side plates and pneumatic piston linkages for fast, repeatable
-                autonomous tracking.
-              </p>
+            <div class="principle">
+              <b>03 / Understand</b>
+              <span>Use testing and data to improve performance.</span>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- 3. Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-label">Projects</div>
-        <h2>Selected Work</h2>
+    <!-- SKILLS AND EXPERIENCE -->
+    <section class="wrap details" id="experience">
 
-        <div class="project-grid">
-          <article class="project-card">
-            <div>
-              <div class="project-meta">Fall 2026 · Hardware &amp; Controls</div>
-              <h3 class="project-title">Motor Characterization Dynamometer &amp; Cycloidal Drive</h3>
-              <p class="project-desc">
-                Built an active-load test bench with a TI 2MTR-DYNO kit, BOOSTXL-3PHGANINV inverters,
-                and a LAUNCHXL-F28379D MCU. Scaled a SolidWorks cycloidal gearbox assembly down to a
-                4-inch housing to evaluate output RPM and efficiency.
-              </p>
-            </div>
-            <div class="tags">
-              <span class="tag">SolidWorks</span>
-              <span class="tag">TI C2000</span>
-              <span class="tag">Drivetrain</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-meta">Fall 2026 · Mechanisms</div>
-              <h3 class="project-title">Retractable Aircraft Landing Gear</h3>
-              <p class="project-desc">
-                Parametric Onshape linkage assembly using Variable Studio-driven geometry for
-                aft-deploying main gear, strut routing, and overcenter locking under landing loads.
-              </p>
-            </div>
-            <div class="tags">
-              <span class="tag">Onshape</span>
-              <span class="tag">Linkages</span>
-              <span class="tag">Aerospace</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-meta">Fall 2026 · Simulation</div>
-              <h3 class="project-title">Multi-Robot Disaster Debris Simulation</h3>
-              <p class="project-desc">
-                2D grid-based autonomous swarm simulation written in Python for ENGR 13300,
-                modeling coordinated debris collection, pathing, and performance metrics.
-              </p>
-            </div>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">Pygame</span>
-              <span class="tag">NumPy</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-meta">October 2026 · FEA</div>
-              <h3 class="project-title">Structural Optimization &amp; Impact Simulation</h3>
-              <p class="project-desc">
-                Ran static stress and shape optimization on an aluminum 6061 laptop stand under
-                a 50 N load, plus a dynamic event simulation of a Class 1 lever catapult mechanism
-                in Autodesk Fusion 360.
-              </p>
-            </div>
-            <div class="tags">
-              <span class="tag">Fusion 360</span>
-              <span class="tag">FEA</span>
-              <span class="tag">Dynamics</span>
-            </div>
-          </article>
+      <div class="section-head">
+        <div>
+          <div class="mono" style="margin-bottom:12px">03 / Capabilities</div>
+          <h2>Tools & experience</h2>
         </div>
+        <div class="mono">In progress</div>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail">
+          <h3>Technical toolkit</h3>
+
+          <div class="detail-row">
+            <span>Mechanical design</span>
+            <span>SolidWorks · CAD</span>
+          </div>
+
+          <div class="detail-row">
+            <span>Programming</span>
+            <span>Python · C++ · MATLAB</span>
+          </div>
+
+          <div class="detail-row">
+            <span>Controls & electronics</span>
+            <span>Motor control · Sensors</span>
+          </div>
+
+          <div class="detail-row">
+            <span>Prototyping</span>
+            <span>Fabrication · Assembly · Testing</span>
+          </div>
+        </div>
+
+        <div class="detail">
+          <h3>Experience</h3>
+
+          <div class="detail-row">
+            <span>Purdue Aerial Robotics Team</span>
+            <span>R&D / Mechanisms</span>
+          </div>
+
+          <div class="detail-row">
+            <span>Purdue VIP — PAVE</span>
+            <span>Motor test platform</span>
+          </div>
+
+          <div class="detail-row">
+            <span>VEX Robotics</span>
+            <span>Design · Build · Drive</span>
+          </div>
+
+          <div class="detail-row">
+            <span>Purdue University</span>
+            <span>Mechanical Engineering</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- 4. Philosophy -->
-    <section id="philosophy" class="philosophy">
-      <div class="container">
-        <div class="section-label">Philosophy</div>
-        <p class="philosophy-quote">
-          Good engineering starts with understanding why a system works, not just making it pass.
-        </p>
-        <p class="philosophy-text">
-          I believe the best designs come from pairing first-principles math and physics with
-          hands-on iteration. Whether I'm sizing a gearbox, optimizing a bracket in FEA, or
-          debugging control code on a test bench, I try to strip away unnecessary complexity,
-          verify simulations against reality, and build hardware that is honest, durable, and
-          easy to understand.
-        </p>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>© 2026 Anish Raj</div>
-      <div class="footer-links">
-        <a href="https://github.com/anish-raj-design" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:raj98@purdue.edu">Email</a>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+
+      <div class="mono" style="color:#aeb1a7;margin-bottom:20px">
+        04 / Get in touch
       </div>
+
+      <div class="contact-top">
+        <h2>Have an idea?<br><span>Let's build it.</span></h2>
+
+        <a class="pilllink" href="mailto:YOUR_EMAIL@example.com">
+          Send me an email <span>↗</span>
+        </a>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="YOUR_RESUME.pdf" target="_blank">Resume PDF ↗</a>
+      </div>
+
+      <footer>
+        <span>© 2026 Anish Raj</span>
+        <span>Designed & built with curiosity.</span>
+        <span id="backToTop" style="cursor:pointer">Back to top ↑</span>
+      </footer>
+
     </div>
-  </footer>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile navigation
+    const menuButton = document.getElementById('menuButton');
+    const navlinks = document.getElementById('navlinks');
+
+    menuButton.addEventListener('click', () => {
+      navlinks.classList.toggle('open');
+    });
+
+    navlinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navlinks.classList.remove('open');
+      });
+    });
+
+    // Project reveal animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Back to top
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
 </body>
 </html>
