@@ -3,11 +3,561 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anish Raj — Engineering Portfolio</title>
+  <title>Anish Raj — Mechanical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --ink: #141414;
+      --muted: #5c5c5c;
+      --border: #e5e5e0;
+      --accent: #0f4c81;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 32px;
+    }
+
+    /* 1. Hero with Photo */
+    .hero {
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface);
+      border-color: #c9c9c2;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hero-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 2. Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+    }
+
+    .exp-date {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .exp-role {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .exp-org {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      font-size: 0.95rem;
+      color: #3a3a3a;
+      max-width: 62ch;
+    }
+
+    /* 3. Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.93rem;
+      color: #444;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    /* 4. Philosophy */
+    .philosophy {
+      background: var(--surface);
+      border-bottom: none;
+    }
+
+    .philosophy-quote {
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      max-width: 28ch;
+      margin-bottom: 20px;
+    }
+
+    .philosophy-text {
+      font-size: 1rem;
+      color: #3a3a3a;
+      max-width: 64ch;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-photo-wrap {
+        max-width: 340px;
+        order: -1;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Anish Raj</h1>
-  <p>Mechanical Engineering Portfolio — Coming Soon.</p>
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Anish Raj</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#philosophy">Philosophy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero with Photo -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-subtitle">Purdue University · Mechanical Engineering</div>
+          <h1>Hi, I'm Anish Raj.</h1>
+          <p class="hero-bio">
+            I design mechanical systems, robotics hardware, and simulation-driven prototypes.
+            I care about understanding the physics behind every part—taking ideas from
+            first-principles analysis and parametric CAD through testing and iteration.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="https://github.com/anish-raj-design" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+            <a href="mailto:raj98@purdue.edu" class="btn">Email</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <!-- Replace assets/headshot.jpg with your own photo -->
+          <img
+            src="assets/headshot.jpg"
+            alt="Portrait of Anish Raj"
+            class="hero-photo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Experience -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-label">Experience</div>
+        <h2>Where I've Built</h2>
+
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-date">Fall 2026 – Present</div>
+            <div>
+              <div class="exp-role">Undergraduate Researcher — Dynamometer &amp; Drivetrain</div>
+              <div class="exp-org">Purdue VIP · Powertrains &amp; Autonomous Vehicular Engineering</div>
+              <p class="exp-desc">
+                Developing an active-load motor characterization dynamometer bench using coupled
+                Teknic servo motors, GaN inverters, and a TI C2000 microcontroller. Integrating a
+                4-inch cycloidal gearbox to measure torque, speed, and mechanical efficiency in 3D.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Fall 2026 – Present</div>
+            <div>
+              <div class="exp-role">Mechanical Team Member — Landing Gear</div>
+              <div class="exp-org">Purdue Aerial Robotics Team</div>
+              <p class="exp-desc">
+                Designing a parametric 3D-folding retractable landing gear mechanism in Onshape,
+                incorporating trailing links, struts, overcenter locking, and touchdown dampening
+                geometry positioned aft of the center of gravity.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">High School</div>
+            <div>
+              <div class="exp-role">Mechanical Designer &amp; Builder</div>
+              <div class="exp-org">VEX Robotics · Barcbots 11101</div>
+              <p class="exp-desc">
+                Engineered competition robot subsystems including a compact C-channel odometry
+                pod with custom side plates and pneumatic piston linkages for fast, repeatable
+                autonomous tracking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">Projects</div>
+        <h2>Selected Work</h2>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Fall 2026 · Hardware &amp; Controls</div>
+              <h3 class="project-title">Motor Characterization Dynamometer &amp; Cycloidal Drive</h3>
+              <p class="project-desc">
+                Built an active-load test bench with a TI 2MTR-DYNO kit, BOOSTXL-3PHGANINV inverters,
+                and a LAUNCHXL-F28379D MCU. Scaled a SolidWorks cycloidal gearbox assembly down to a
+                4-inch housing to evaluate output RPM and efficiency.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">TI C2000</span>
+              <span class="tag">Drivetrain</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Fall 2026 · Mechanisms</div>
+              <h3 class="project-title">Retractable Aircraft Landing Gear</h3>
+              <p class="project-desc">
+                Parametric Onshape linkage assembly using Variable Studio-driven geometry for
+                aft-deploying main gear, strut routing, and overcenter locking under landing loads.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Onshape</span>
+              <span class="tag">Linkages</span>
+              <span class="tag">Aerospace</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Fall 2026 · Simulation</div>
+              <h3 class="project-title">Multi-Robot Disaster Debris Simulation</h3>
+              <p class="project-desc">
+                2D grid-based autonomous swarm simulation written in Python for ENGR 13300,
+                modeling coordinated debris collection, pathing, and performance metrics.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pygame</span>
+              <span class="tag">NumPy</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">October 2026 · FEA</div>
+              <h3 class="project-title">Structural Optimization &amp; Impact Simulation</h3>
+              <p class="project-desc">
+                Ran static stress and shape optimization on an aluminum 6061 laptop stand under
+                a 50 N load, plus a dynamic event simulation of a Class 1 lever catapult mechanism
+                in Autodesk Fusion 360.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Fusion 360</span>
+              <span class="tag">FEA</span>
+              <span class="tag">Dynamics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Philosophy -->
+    <section id="philosophy" class="philosophy">
+      <div class="container">
+        <div class="section-label">Philosophy</div>
+        <p class="philosophy-quote">
+          Good engineering starts with understanding why a system works, not just making it pass.
+        </p>
+        <p class="philosophy-text">
+          I believe the best designs come from pairing first-principles math and physics with
+          hands-on iteration. Whether I'm sizing a gearbox, optimizing a bracket in FEA, or
+          debugging control code on a test bench, I try to strip away unnecessary complexity,
+          verify simulations against reality, and build hardware that is honest, durable, and
+          easy to understand.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Anish Raj</div>
+      <div class="footer-links">
+        <a href="https://github.com/anish-raj-design" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:raj98@purdue.edu">Email</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
-
