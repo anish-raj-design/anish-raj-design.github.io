@@ -37,6 +37,7 @@
 
     html {
       scroll-behavior: smooth;
+      font-size: 13.5px;
     }
 
     body {
@@ -53,9 +54,9 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 36px;
     }
 
     /* Top Bar */
@@ -71,7 +72,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 60px;
+      height: 56px;
     }
 
     .brand {
@@ -112,7 +113,7 @@
 
     /* Section chrome */
     section {
-      padding: 80px 0;
+      padding: 64px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -122,41 +123,41 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--red);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: block;
     }
 
     h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     /* Home / Hero */
     .hero {
-      padding: 88px 0 72px;
+      padding: 68px 0 58px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 48px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 44px;
       align-items: end;
     }
 
     h1 {
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 0.98;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-lead {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: #b5b5b5;
-      max-width: 48ch;
+      max-width: 50ch;
     }
 
     .meta-panel {
@@ -165,7 +166,7 @@
     }
 
     .meta-row {
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -177,8 +178,8 @@
     }
 
     .edu-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       background: #000;
       border: 1px solid var(--border);
@@ -204,7 +205,7 @@
 
     /* Featured Dual 3D CAD Stage */
     .exo-section {
-      padding: 96px 0;
+      padding: 72px 0;
       background: #0b0b0b;
     }
 
@@ -214,28 +215,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .dual-cad-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .cad-panel {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
-    }
-
-    .cad-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
     }
 
     .cad-label {
@@ -246,18 +239,12 @@
       color: var(--ink);
     }
 
-    .exo-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
     .exo-stage {
       border: 1px solid var(--border);
       background:
         radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 55%, #240c0e 0%, #090909 72%);
-      height: 440px;
+      height: 390px;
       position: relative;
       overflow: hidden;
       transform: scale(var(--exo-scale, 0.96));
@@ -276,29 +263,15 @@
     }
 
     .exo-hud {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
       font-family: var(--mono);
       font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .exo-hud span strong {
-      color: var(--red);
-      font-weight: 500;
     }
 
     .exo-details {
-      margin-top: 28px;
+      margin-top: 24px;
       display: grid;
       grid-template-columns: 1.6fr 1fr;
       gap: 32px;
@@ -306,15 +279,20 @@
     }
 
     .exo-details h3 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .exo-details p {
+    .abstract-list {
+      list-style: disc;
+      padding-left: 20px;
       color: #b5b5b5;
       font-size: 0.98rem;
       margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .btn {
@@ -323,7 +301,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border: 1px solid var(--red);
       color: var(--ink);
       background: transparent;
@@ -332,16 +310,6 @@
     }
 
     .btn:hover {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.7rem;
-    }
-
-    .btn-active {
       background: var(--red);
       color: #ffffff;
     }
@@ -361,7 +329,7 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
@@ -467,10 +435,10 @@
     .community-box {
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 36px;
+      padding: 32px;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
@@ -490,49 +458,49 @@
 
     /* Philosophy */
     .philosophy-quote {
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-size: clamp(1.4rem, 2.8vw, 2.1rem);
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.3;
-      max-width: 28ch;
-      margin-bottom: 20px;
+      max-width: 30ch;
+      margin-bottom: 18px;
       border-left: 3px solid var(--red);
       padding-left: 20px;
     }
 
     .philosophy-body {
       color: #b5b5b5;
-      max-width: 64ch;
+      max-width: 66ch;
       font-size: 1rem;
     }
 
     /* Detail Page View (opens when clicking a project) */
     #detail-view {
       display: none;
-      padding: 64px 0 96px;
+      padding: 56px 0 80px;
       min-height: 80vh;
     }
 
     .detail-header {
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
+      padding-bottom: 22px;
     }
 
     .detail-hero-img {
       width: 100%;
-      max-height: 460px;
+      max-height: 440px;
       object-fit: cover;
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       display: block;
     }
 
     .detail-grid {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
-      gap: 40px;
+      gap: 36px;
     }
 
     .detail-specs {
@@ -552,7 +520,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 24px 0;
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--muted);
@@ -566,6 +534,14 @@
     }
 
     @media (max-width: 820px) {
+      html {
+        font-size: 14.5px;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
       .hero-grid,
       .dual-cad-grid,
       .exo-details,
@@ -576,11 +552,11 @@
       }
 
       .exo-stage {
-        height: 360px;
+        height: 340px;
       }
 
       section {
-        padding: 64px 0;
+        padding: 54px 0;
       }
     }
   </style>
@@ -635,32 +611,22 @@
       </div>
     </section>
 
-    <!-- FEATURED DUAL 3D CAD: LEG EXOSKELETON + EXOSKELETON SHOE -->
-    <section class="exo-section" id="exoskeleton">
+    <!-- PROJECTS: FEATURED DUAL 3D CAD -->
+    <section class="exo-section" id="projects-featured">
       <div class="wrap">
+        <span class="kicker">Featured Hardware</span>
+        <h2>Projects</h2>
+
         <div class="exo-header">
-          <span class="kicker" style="margin-bottom:0;">Featured Hardware · Dual Interactive 3D CAD</span>
-          <span class="exo-hud" style="position:static; padding:0; pointer-events:auto;">
-            <span>Auto-swivel only · Scroll to zoom (auto-returns)</span>
-          </span>
+          <span class="cad-label">Dual Interactive 3D CAD</span>
+          <span class="exo-hud">Auto-swivel only · Scroll to zoom (auto-returns)</span>
         </div>
 
         <div class="dual-cad-grid">
           <!-- Left: Leg Exoskeleton -->
           <div class="cad-panel">
-            <div class="cad-toolbar">
-              <span class="cad-label">00A · Leg Exoskeleton</span>
-              <div class="exo-controls">
-                <button type="button" class="btn btn-sm btn-active" id="btn-metal-leg">Metal: ON</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="btn-flip-leg">Flip 90°</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-leg">Reset Zoom</button>
-              </div>
-            </div>
+            <span class="cad-label">00A · Leg Exoskeleton</span>
             <div class="exo-stage" id="exo-stage-leg">
-              <div class="exo-hud">
-                <span><strong>EXO</strong> / Assembly</span>
-                <span>Scroll to zoom</span>
-              </div>
               <model-viewer
                 id="viewer-leg"
                 src="assets/exoskeleton.glb"
@@ -692,19 +658,8 @@
 
           <!-- Right: Exoskeleton Shoe (Elevated 3/4 isometric swivel) -->
           <div class="cad-panel">
-            <div class="cad-toolbar">
-              <span class="cad-label">00B · Exoskeleton Shoe</span>
-              <div class="exo-controls">
-                <button type="button" class="btn btn-sm btn-active" id="btn-metal-shoe">Metal: ON</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="btn-flip-shoe">Flip 90°</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-shoe">Reset Zoom</button>
-              </div>
-            </div>
+            <span class="cad-label">00B · Exoskeleton Shoe</span>
             <div class="exo-stage" id="exo-stage-shoe">
-              <div class="exo-hud">
-                <span><strong>SHOE</strong> / Top Iso Swivel</span>
-                <span>Scroll to zoom</span>
-              </div>
               <model-viewer
                 id="viewer-shoe"
                 src="assets/exoskeleton-shoe.glb"
@@ -737,13 +692,19 @@
 
         <div class="exo-details">
           <div>
-            <h3>Exoskeleton &amp; Shoe Subassembly CAD</h3>
-            <p>
-              Side-by-side interactive stages for the full leg exoskeleton and the
-              bottom shoe subassembly (locked to an elevated 3/4 isometric swivel).
-              Resize the window narrower to stack them vertically. Scroll inside
-              either viewport to zoom in—once you stop, it eases back out.
-            </p>
+            <h3>Leg Exoskeleton and AI Mask For Earthquake Rescue</h3>
+            <ul class="abstract-list">
+              <li>
+                Our solution aimed to aid earthquake SAR by developing a leg exoskeleton
+                and AR headset in order to provide additional strength and increased
+                visibility to users.
+              </li>
+              <li>
+                Built for $750, it delivered +12.36 N·m of hip torque and +94.37 N·m of
+                knee torque (84% motion-prediction accuracy) alongside 80% average
+                human-detection accuracy.
+              </li>
+            </ul>
             <button class="btn" onclick="openProject('exoskeleton')">
               View Full Project →
             </button>
@@ -770,7 +731,7 @@
     <section id="projects">
       <div class="wrap">
         <span class="kicker">Archive</span>
-        <h2>Projects</h2>
+        <h2>More Projects</h2>
 
         <div class="projects-grid">
           <article class="card" onclick="openProject('dynamometer')">
@@ -914,15 +875,15 @@
     const PROJECTS = {
       exoskeleton: {
         kicker: "Featured Project",
-        title: "Exoskeleton & Shoe Subassembly CAD",
-        subtitle: "Flagship mechanical design and bottom foot-plate assembly.",
+        title: "Leg Exoskeleton and AI Mask For Earthquake Rescue",
+        subtitle: "Flagship mechanical design, bottom shoe subassembly, and sensing stack.",
         img: "assets/exoskeleton.jpg",
         body:
-          "Replace this paragraph with your full exoskeleton and shoe subassembly breakdown: ankle load transfer, sole contact geometry, material choices, and FEA/testing notes.\n\nPlace your exported foot subassembly at assets/exoskeleton-shoe.glb.",
+          "Our solution aimed to aid earthquake SAR by developing a leg exoskeleton and AR headset in order to provide additional strength and increased visibility to users.\n\nBuilt for $750, it delivered +12.36 N·m of hip torque and +94.37 N·m of knee torque (84% motion-prediction accuracy) alongside 80% average human-detection accuracy.",
         specs: [
-          ["Focus", "Exoskeleton & Shoe Subassembly"],
-          ["Status", "Featured Showcase"],
-          ["Tools", "3D CAD, Structural Analysis"],
+          ["Focus", "Leg Exoskeleton & AI Mask Subassemblies"],
+          ["Cost", "$750 prototype"],
+          ["Output", "+12.36 N·m Hip / +94.37 N·m Knee"],
         ],
       },
       dynamometer: {
@@ -1008,58 +969,22 @@
       document.getElementById("main-view").style.display = "block";
     }
 
-    // Reusable controller for each <model-viewer> stage
+    // Controller for each <model-viewer> stage (metallic PBR + zoom with auto-return)
     function setupViewerStage({
       viewerId,
-      metalBtnId,
-      flipBtnId,
-      resetBtnId,
-      orientations,
+      initialOrientation,
       defaultOrbit,
     }) {
       const viewer = document.getElementById(viewerId);
-      const btnMetal = document.getElementById(metalBtnId);
-      const btnFlip = document.getElementById(flipBtnId);
-      const btnReset = document.getElementById(resetBtnId);
-
-      const ORIENTATIONS = orientations;
-      const initialOrientation = ORIENTATIONS[0];
-      let orientIndex = 0;
-
       const DEFAULT_FOV = 45;
       const ZOOM_RETURN_DELAY_MS = 1600;
       let lastZoomTime = 0;
-      let savedMaterials = null;
-      let metallicEnabled = true;
 
-      function captureOriginalMaterials() {
-        if (!viewer.model || savedMaterials) return;
-        savedMaterials = viewer.model.materials.map((mat) => {
+      function applyMetallicShader() {
+        if (!viewer.model) return;
+        for (const mat of viewer.model.materials) {
           const pbr = mat.pbrMetallicRoughness;
-          return {
-            mat,
-            baseColor: [...pbr.baseColorFactor],
-            metallic: pbr.metallicFactor,
-            roughness: pbr.roughnessFactor,
-          };
-        });
-      }
-
-      function applyMetallicShader(enabled) {
-        metallicEnabled = enabled;
-        captureOriginalMaterials();
-        if (!savedMaterials) return;
-
-        for (const entry of savedMaterials) {
-          const pbr = entry.mat.pbrMetallicRoughness;
-          if (!enabled) {
-            pbr.setBaseColorFactor(entry.baseColor);
-            pbr.setMetallicFactor(entry.metallic);
-            pbr.setRoughnessFactor(entry.roughness);
-            continue;
-          }
-
-          const [r, g, b, a] = entry.baseColor;
+          const [r, g, b, a] = pbr.baseColorFactor;
           const maxCh = Math.max(r, g, b);
           const minCh = Math.min(r, g, b);
           const isRedAccent = r > 0.45 && (r - g) > 0.25 && (r - b) > 0.2;
@@ -1084,31 +1009,10 @@
             pbr.setRoughnessFactor(0.34);
           }
         }
-
-        btnMetal.textContent = enabled ? "Metal: ON" : "Metal: OFF";
-        btnMetal.classList.toggle("btn-active", enabled);
-        btnMetal.classList.toggle("btn-ghost", !enabled);
       }
 
       viewer.addEventListener("load", () => {
-        applyMetallicShader(metallicEnabled);
-        viewer.setAttribute("orientation", initialOrientation);
-        viewer.cameraOrbit = defaultOrbit;
-        viewer.fieldOfView = `${DEFAULT_FOV}deg`;
-      });
-
-      btnMetal.addEventListener("click", () => {
-        applyMetallicShader(!metallicEnabled);
-      });
-
-      btnFlip.addEventListener("click", () => {
-        orientIndex = (orientIndex + 1) % ORIENTATIONS.length;
-        viewer.setAttribute("orientation", ORIENTATIONS[orientIndex]);
-      });
-
-      btnReset.addEventListener("click", () => {
-        lastZoomTime = 0;
-        orientIndex = 0;
+        applyMetallicShader();
         viewer.setAttribute("orientation", initialOrientation);
         viewer.cameraOrbit = defaultOrbit;
         viewer.fieldOfView = `${DEFAULT_FOV}deg`;
@@ -1138,19 +1042,13 @@
 
     setupViewerStage({
       viewerId: "viewer-leg",
-      metalBtnId: "btn-metal-leg",
-      flipBtnId: "btn-flip-leg",
-      resetBtnId: "btn-reset-leg",
-      orientations: ["0 -90deg 0", "0 90deg 0", "0 0 -90deg", "0 0 180deg"],
+      initialOrientation: "0 -90deg 0",
       defaultOrbit: "0deg 78deg auto",
     });
 
     setupViewerStage({
       viewerId: "viewer-shoe",
-      metalBtnId: "btn-metal-shoe",
-      flipBtnId: "btn-flip-shoe",
-      resetBtnId: "btn-reset-shoe",
-      orientations: ["0 -90deg 0", "0 0 180deg", "0 0 0deg", "0 90deg 0"],
+      initialOrientation: "0 -90deg 0",
       defaultOrbit: "32deg 58deg auto",
     });
 
