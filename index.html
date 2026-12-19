@@ -621,7 +621,7 @@
             <span id="exo-mode-label">Swivel around vertical axis · Scroll to zoom</span>
           </div>
           <!-- Drop your exported .glb model at assets/exoskeleton.glb -->
-          <!-- orientation rotates the mesh inside the viewer so a horizontal leg stands vertically -->
+          <!-- orientation="roll pitch yaw": pitch (-90deg) tilts the flat leg upright -->
           <model-viewer
             id="exo-viewer"
             src="assets/exoskeleton.glb"
@@ -630,7 +630,7 @@
             auto-rotate
             auto-rotate-delay="0"
             rotation-per-second="22deg"
-            orientation="0 0 -90deg"
+            orientation="0 -90deg 0"
             camera-orbit="0deg 78deg auto"
             min-camera-orbit="-Infinity 70deg auto"
             max-camera-orbit="Infinity 86deg auto"
@@ -919,14 +919,14 @@
       document.getElementById("main-view").style.display = "block";
     }
 
-    // Leg swivel + vertical orientation controls
+    // Leg swivel + pitch-based vertical orientation controls
     const viewer = document.getElementById("exo-viewer");
     const btnSwivel = document.getElementById("btn-swivel");
     const btnFlip = document.getElementById("btn-flip");
     const btnReset = document.getElementById("btn-reset");
     const modeLabel = document.getElementById("exo-mode-label");
 
-    const ORIENTATIONS = ["0 0 -90deg", "0 0 90deg", "90deg 0 0", "0 0 0deg"];
+    const ORIENTATIONS = ["0 -90deg 0", "0 90deg 0", "0 0 -90deg", "0 0 90deg"];
     let orientIndex = 0;
     let swivelEnabled = true;
     let resumeTimer = null;
