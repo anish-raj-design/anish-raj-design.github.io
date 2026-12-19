@@ -134,30 +134,51 @@
       margin-bottom: 24px;
     }
 
+    /* Calm typing-style heading */
+    .type-heading {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.2em;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.8em;
+      margin-left: 6px;
+      background: var(--red);
+      opacity: 0.85;
+      transition: opacity 0.4s ease;
+    }
+
+    .type-cursor.is-done {
+      opacity: 0;
+    }
+
     /* Home / Hero */
     .hero {
-      padding: 68px 0 58px;
+      padding: 72px 0 64px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.35fr 1.05fr;
       gap: 44px;
-      align-items: end;
+      align-items: center;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+      font-size: clamp(3.6rem, 7.2vw, 5.8rem);
       font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 0.98;
-      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      margin-bottom: 20px;
     }
 
     .hero-lead {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       color: #b5b5b5;
-      max-width: 50ch;
+      max-width: 52ch;
     }
 
     .meta-panel {
@@ -166,25 +187,36 @@
     }
 
     .meta-row {
-      padding: 16px 20px;
+      padding: 18px 22px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
     .meta-row:last-child {
       border-bottom: none;
     }
 
+    .edu-row {
+      padding: 22px 24px;
+    }
+
     .edu-logo {
-      width: 42px;
-      height: 42px;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
       background: #000;
       border: 1px solid var(--border);
-      padding: 4px;
+      padding: 6px;
       flex-shrink: 0;
+    }
+
+    .edu-value {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
     }
 
     .meta-label {
@@ -194,7 +226,7 @@
       letter-spacing: 0.1em;
       color: var(--muted);
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .meta-value {
@@ -209,13 +241,28 @@
       background: #0b0b0b;
     }
 
-    .exo-header {
+    .featured-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .exo-project-title {
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .date-stamp {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .dual-cad-grid {
@@ -262,26 +309,12 @@
       --poster-color: transparent;
     }
 
-    .exo-hud {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
     .exo-details {
       margin-top: 24px;
       display: grid;
       grid-template-columns: 1.6fr 1fr;
       gap: 32px;
       align-items: start;
-    }
-
-    .exo-details h3 {
-      font-size: 1.55rem;
-      font-weight: 600;
-      margin-bottom: 12px;
     }
 
     .abstract-list {
@@ -363,6 +396,12 @@
       display: block;
     }
 
+    .card-media img.rover-img {
+      object-fit: contain;
+      background: #0c0c0c;
+      padding: 10px;
+    }
+
     /* Blurred ongoing card (PART Landing Gear) */
     .card-blurred .card-media img {
       filter: blur(14px) brightness(0.6);
@@ -408,6 +447,8 @@
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .card-title {
@@ -420,6 +461,11 @@
       font-size: 0.92rem;
       color: #a8a8a8;
       margin-bottom: 16px;
+    }
+
+    .stat-red {
+      color: var(--red);
+      font-weight: 600;
     }
 
     .card-link {
@@ -495,6 +541,12 @@
       background: var(--surface);
       margin-bottom: 28px;
       display: block;
+    }
+
+    .detail-hero-img.rover-img {
+      object-fit: contain;
+      background: #0c0c0c;
+      padding: 12px;
     }
 
     .detail-grid {
@@ -581,16 +633,16 @@
     <section id="home" class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="kicker">Mechanical Engineering Portfolio</span>
+          <span class="kicker">Engineering Portfolio</span>
           <h1>Anish Raj</h1>
           <p class="hero-lead">
-            Designing mechanisms, robotics hardware, and simulation-driven systems
-            from first principles. Currently studying engineering at Purdue.
+            Designing hardware, robotics systems, and simulations. Currently studying
+            Mechanical Engineering at Purdue University.
           </p>
         </div>
 
         <div class="meta-panel">
-          <div class="meta-row">
+          <div class="meta-row edu-row">
             <img
               src="assets/purdue-logo.png"
               alt="Purdue University logo"
@@ -598,7 +650,7 @@
             />
             <div>
               <span class="meta-label">Education</span>
-              <span class="meta-value">Purdue University — Mechanical Engineering</span>
+              <span class="edu-value">Purdue University</span>
             </div>
           </div>
           <div class="meta-row">
@@ -617,9 +669,9 @@
         <span class="kicker">Featured Hardware</span>
         <h2>Projects</h2>
 
-        <div class="exo-header">
-          <span class="cad-label">Dual Interactive 3D CAD</span>
-          <span class="exo-hud">Auto-swivel only · Scroll to zoom (auto-returns)</span>
+        <div class="featured-head">
+          <h3 class="exo-project-title">Leg Exoskeleton and AR Mask For Earthquake Rescue</h3>
+          <span class="date-stamp">Aug–Mar 2025</span>
         </div>
 
         <div class="dual-cad-grid">
@@ -672,12 +724,12 @@
                 auto-rotate-delay="0"
                 rotation-per-second="24deg"
                 orientation="0 -90deg 0"
-                camera-orbit="32deg 58deg auto"
-                min-camera-orbit="-Infinity 48deg auto"
-                max-camera-orbit="Infinity 68deg auto"
-                field-of-view="45deg"
-                min-field-of-view="18deg"
-                max-field-of-view="55deg"
+                camera-orbit="32deg 58deg 72%"
+                min-camera-orbit="-Infinity 48deg 55%"
+                max-camera-orbit="Infinity 68deg 90%"
+                field-of-view="21deg"
+                min-field-of-view="12deg"
+                max-field-of-view="50deg"
                 environment-image="neutral"
                 environment-intensity="0.95"
                 tone-mapping="aces"
@@ -692,7 +744,6 @@
 
         <div class="exo-details">
           <div>
-            <h3>Leg Exoskeleton and AI Mask For Earthquake Rescue</h3>
             <ul class="abstract-list">
               <li>
                 Our solution aimed to aid earthquake SAR by developing a leg exoskeleton
@@ -731,15 +782,21 @@
     <section id="projects">
       <div class="wrap">
         <span class="kicker">Archive</span>
-        <h2>More Projects</h2>
+        <h2 class="type-heading">
+          <span id="more-projects-title">More Projects</span>
+          <span class="type-cursor" id="more-projects-cursor" aria-hidden="true"></span>
+        </h2>
 
         <div class="projects-grid">
           <article class="card" onclick="openProject('dynamometer')">
             <div class="card-media">
-              <img src="assets/dynamometer.jpg" alt="Motor Dynamometer Bench" />
+              <img src="assets/dynamometer.png" alt="Motor Dynamometer Bench" />
             </div>
             <div class="card-body">
-              <div class="card-meta"><span>01</span><span>Purdue VIP</span></div>
+              <div class="card-meta">
+                <span>01 · PURDUE VERTICALLY INTEGRATED PROJECTS</span>
+                <span class="date-stamp">Aug–Nov 2026</span>
+              </div>
               <h3 class="card-title">Motor Characterization Dynamometer</h3>
               <p class="card-desc">
                 Active-load test bench pairing Teknic servo motors, GaN inverters, and a
@@ -751,15 +808,18 @@
 
           <article class="card card-blurred" onclick="openProject('landing-gear')">
             <div class="card-media">
-              <img src="assets/landing-gear.jpg" alt="PART Landing Gear (Ongoing)" />
+              <img src="assets/landing-gear.png" alt="Retractable Landing Gear For High Speed Autonomous Aircraft (Ongoing)" />
               <div class="lock-badge">
                 <span>Ongoing</span>
-                Details blurred while in development
+                Details hidden while in development
               </div>
             </div>
             <div class="card-body">
-              <div class="card-meta"><span>02</span><span>Purdue Aerial Robotics</span></div>
-              <h3 class="card-title">PART Retractable Landing Gear</h3>
+              <div class="card-meta">
+                <span>02 · Purdue Aerial Robotics</span>
+                <span class="date-stamp">Sep 2026–Current</span>
+              </div>
+              <h3 class="card-title">Retractable Landing Gear For High Speed Autonomous Aircraft</h3>
               <p class="card-desc">
                 Parametric 3D-folding retractable gear mechanism. Currently in active
                 iteration and testing.
@@ -770,14 +830,20 @@
 
           <article class="card" onclick="openProject('synopsys')">
             <div class="card-media">
-              <img src="assets/synopsys.jpg" alt="Synopsys Project" />
+              <img
+                src="assets/synopsys.png"
+                alt="Autonomous Rover for Environmental Cleanup"
+                class="rover-img"
+              />
             </div>
             <div class="card-body">
-              <div class="card-meta"><span>03</span><span>Research / Competition</span></div>
-              <h3 class="card-title">Synopsys Engineering Project</h3>
+              <div class="card-meta">
+                <span>03 · Research / Competition</span>
+                <span class="date-stamp">Sep–Mar 2024</span>
+              </div>
+              <h3 class="card-title">Autonomous Rover for Environmental Cleanup</h3>
               <p class="card-desc">
-                Independent engineering design and testing project developed for the
-                Synopsys Championship.
+                YOLOv8 for object detection, a rocker-bogie mechanism for terrain mobility, and Kernel Density Estimation with Ant Colony Optimization to navigate toward dense trash clusters
               </p>
               <span class="card-link">Open details →</span>
             </div>
@@ -785,14 +851,17 @@
 
           <article class="card" onclick="openProject('vex')">
             <div class="card-media">
-              <img src="assets/vex.jpg" alt="VEX Robotics Barcbots 11101" />
+              <img src="assets/vex.png" alt="VEX Robotics Barcbots 11101B / SpeedZappers 392X" />
             </div>
             <div class="card-body">
-              <div class="card-meta"><span>04</span><span>Barcbots 11101</span></div>
+              <div class="card-meta">
+                <span>04 · Barcbots 11101B / SpeedZappers 392X</span>
+                <span class="date-stamp">Oct 2021–May 2026</span>
+              </div>
               <h3 class="card-title">VEX Robotics</h3>
               <p class="card-desc">
-                Competition robot subsystems including a compact C-channel odometry pod
-                and pneumatic piston linkages.
+                <span class="stat-red">5</span> years of competitive robotics.
+                <span class="stat-red">5</span> trips to Worlds.
               </p>
               <span class="card-link">Open details →</span>
             </div>
@@ -874,67 +943,72 @@
   <script>
     const PROJECTS = {
       exoskeleton: {
-        kicker: "Featured Project",
-        title: "Leg Exoskeleton and AI Mask For Earthquake Rescue",
+        kicker: "Featured Project · Aug–Mar 2025",
+        title: "Leg Exoskeleton and AR Mask For Earthquake Rescue",
         subtitle: "Flagship mechanical design, bottom shoe subassembly, and sensing stack.",
         img: "assets/exoskeleton.jpg",
         body:
           "Our solution aimed to aid earthquake SAR by developing a leg exoskeleton and AR headset in order to provide additional strength and increased visibility to users.\n\nBuilt for $750, it delivered +12.36 N·m of hip torque and +94.37 N·m of knee torque (84% motion-prediction accuracy) alongside 80% average human-detection accuracy.",
         specs: [
-          ["Focus", "Leg Exoskeleton & AI Mask Subassemblies"],
+          ["Timeline", "Aug–Mar 2025"],
+          ["Focus", "Leg Exoskeleton & AR Mask Subassemblies"],
           ["Cost", "$750 prototype"],
           ["Output", "+12.36 N·m Hip / +94.37 N·m Knee"],
         ],
       },
       dynamometer: {
-        kicker: "01 · Purdue VIP",
+        kicker: "01 · PURDUE VERTICALLY INTEGRATED PROJECTS · Aug–Nov 2026",
         title: "Motor Characterization Dynamometer",
         subtitle: "Active-load bench and 4-inch cycloidal gearbox testing.",
-        img: "assets/dynamometer.jpg",
+        img: "assets/dynamometer.png",
         body:
           "Developing a motor characterization dynamometer test platform using a TI 2MTR-DYNO kit, coupled Teknic servo motors, BOOSTXL-3PHGANINV GaN inverters, and a LAUNCHXL-F28379D microcontroller.\n\nThe setup maps torque, speed, and efficiency in 3D and measures output RPM and efficiency across an attached 4-inch SolidWorks cycloidal gearbox.",
         specs: [
+          ["Timeline", "Aug–Nov 2026"],
           ["Team", "Purdue VIP — Powertrains & Autonomous Vehicular Engineering"],
           ["Hardware", "TI C2000, GaN Inverters, Teknic Servos"],
           ["Gearbox", "4-in Housing Cycloidal Drive"],
         ],
       },
       "landing-gear": {
-        kicker: "02 · Ongoing",
-        title: "PART Retractable Landing Gear",
-        subtitle: "In active development — public visuals intentionally blurred.",
-        img: "assets/landing-gear.jpg",
+        kicker: "02 · Ongoing · Sep 2026–Current",
+        title: "Retractable Landing Gear For High Speed Autonomous Aircraft",
+        subtitle: "In active development — details hidden while in development.",
+        img: "assets/landing-gear.png",
         body:
           "Designing a parametric 3D-folding retractable landing gear mechanism for the Purdue Aerial Robotics Team in Onshape.\n\nFull geometry, drawings, and load calculations will be published here after the design review and testing phase.",
         specs: [
+          ["Timeline", "Sep 2026–Current"],
           ["Team", "Purdue Aerial Robotics Team"],
           ["CAD", "Onshape (Variable Studio)"],
-          ["Status", "Ongoing / Blurred"],
+          ["Status", "Ongoing / Hidden"],
         ],
       },
       synopsys: {
-        kicker: "03 · Research",
-        title: "Synopsys Engineering Project",
+        kicker: "03 · Research · Sep–Mar 2024",
+        title: "Autonomous Rover for Environmental Cleanup",
         subtitle: "Synopsys Championship engineering design and validation.",
-        img: "assets/synopsys.jpg",
+        img: "assets/synopsys.png",
         body:
-          "Replace this paragraph with the summary, methodology, testing data, and results from your Synopsys project.",
+          "YOLOv8 for object detection, a rocker-bogie mechanism for terrain mobility, and Kernel Density Estimation with Ant Colony Optimization to navigate toward dense trash clusters",
         specs: [
+          ["Timeline", "Sep–Mar 2024"],
           ["Event", "Synopsys Championship"],
           ["Location", "San Jose, CA"],
           ["Status", "Completed"],
         ],
       },
       vex: {
-        kicker: "04 · Barcbots 11101",
+        kicker: "04 · Barcbots 11101B / SpeedZappers 392X · Oct 2021–May 2026",
         title: "VEX Robotics",
-        subtitle: "High school competition robotics subsystems and mechanisms.",
-        img: "assets/vex.jpg",
+        subtitle: "5 years of competitive robotics. 5 trips to Worlds.",
+        img: "assets/vex.png",
         body:
-          "Designed and built competition subsystems for Barcbots 11101, including a compact C-channel odometry pod with a custom plastic side plate and pneumatic piston linkages.",
+          "5 years of competitive robotics across Barcbots 11101B and SpeedZappers 392X, qualifying for 5 trips to Worlds. Subsystems included compact C-channel odometry pods and pneumatic piston linkages.",
         specs: [
-          ["Team", "Barcbots 11101"],
-          ["Subsystems", "Odometry Pod, Pneumatics"],
+          ["Timeline", "Oct 2021–May 2026"],
+          ["Teams", "Barcbots 11101B / SpeedZappers 392X"],
+          ["Experience", "5 years · 5 trips to Worlds"],
           ["Status", "Completed"],
         ],
       },
@@ -949,6 +1023,7 @@
       const img = document.getElementById("d-img");
       img.src = p.img;
       img.alt = p.title;
+      img.classList.toggle("rover-img", id === "synopsys");
       img.style.filter = id === "landing-gear" ? "blur(18px) brightness(0.6)" : "none";
       document.getElementById("d-body").textContent = p.body;
 
@@ -969,14 +1044,68 @@
       document.getElementById("main-view").style.display = "block";
     }
 
+    // Calm character-by-character typing reveal for "More Projects"
+    (function setupCalmTypeHeading() {
+      const titleEl = document.getElementById("more-projects-title");
+      const cursorEl = document.getElementById("more-projects-cursor");
+      if (!titleEl) return;
+
+      const fullText = titleEl.textContent.trim();
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced) {
+        if (cursorEl) cursorEl.classList.add("is-done");
+        return;
+      }
+
+      let hasAnimated = false;
+      titleEl.textContent = "";
+
+      function runTypewriter() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+
+        let index = 0;
+        function step() {
+          index += 1;
+          titleEl.textContent = fullText.slice(0, index);
+          if (index < fullText.length) {
+            setTimeout(step, 55);
+          } else if (cursorEl) {
+            setTimeout(() => cursorEl.classList.add("is-done"), 500);
+          }
+        }
+        step();
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                runTypewriter();
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        observer.observe(titleEl.parentElement);
+      } else {
+        runTypewriter();
+      }
+    })();
+
     // Controller for each <model-viewer> stage (metallic PBR + zoom with auto-return)
     function setupViewerStage({
       viewerId,
       initialOrientation,
       defaultOrbit,
+      defaultFov = 45,
     }) {
       const viewer = document.getElementById(viewerId);
-      const DEFAULT_FOV = 45;
+      const DEFAULT_FOV = defaultFov;
       const ZOOM_RETURN_DELAY_MS = 1600;
       let lastZoomTime = 0;
 
@@ -1011,12 +1140,17 @@
         }
       }
 
-      viewer.addEventListener("load", () => {
+      function applyAndReset() {
         applyMetallicShader();
         viewer.setAttribute("orientation", initialOrientation);
         viewer.cameraOrbit = defaultOrbit;
         viewer.fieldOfView = `${DEFAULT_FOV}deg`;
-      });
+      }
+
+      viewer.addEventListener("load", applyAndReset);
+      if (viewer.loaded) {
+        applyAndReset();
+      }
 
       viewer.addEventListener("wheel", () => {
         lastZoomTime = performance.now();
@@ -1044,12 +1178,14 @@
       viewerId: "viewer-leg",
       initialOrientation: "0 -90deg 0",
       defaultOrbit: "0deg 78deg auto",
+      defaultFov: 45,
     });
 
     setupViewerStage({
       viewerId: "viewer-shoe",
       initialOrientation: "0 -90deg 0",
-      defaultOrbit: "32deg 58deg auto",
+      defaultOrbit: "32deg 58deg 72%",
+      defaultFov: 21,
     });
 
     // Subtle scroll-linked scale effect on both 3D stages
