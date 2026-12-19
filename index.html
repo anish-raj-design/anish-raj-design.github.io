@@ -3,890 +3,348 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anish Raj — Mechanical Engineering</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <!-- Google model-viewer for interactive 3D CAD (.glb) -->
-  <script
-    type="module"
-    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
-  ></script>
+  <title>Anish Raj — Mechanical Engineering Portfolio</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #080808;
-      --surface: #111111;
-      --surface-2: #161616;
-      --ink: #f0f0f0;
-      --muted: #8a8a8a;
-      --border: #262626;
-      --red: #e01e26;
-      --red-dim: #7a1115;
-      --sans: "Space Grotesk", system-ui, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --bg: #0a0a0b;
+      --panel: #121215;
+      --panel-2: #18181d;
+      --line: #26262e;
+      --text: #f3f3f6;
+      --muted: #a1a1ad;
+      --accent: #e11d2e;
+      --accent-soft: rgba(225, 29, 46, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+      color: var(--text);
+      line-height: 1.5;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 28px 20px 72px;
     }
 
-    /* Top Bar */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(8, 8, 8, 0.94);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      height: 60px;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .brand {
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .meta-bar {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-top { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .viewer-head {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--red);
-      display: inline-block;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-    }
-
-    nav a {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: var(--red);
-    }
-
-    /* Section chrome */
-    section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .kicker {
-      font-family: var(--mono);
+    .eyebrow {
       font-size: 0.75rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 28px;
-    }
-
-    /* Home / Hero */
-    .hero {
-      padding: 88px 0 72px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 48px;
-      align-items: end;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      color: var(--accent);
       font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 0.98;
-      margin-bottom: 20px;
     }
 
-    .hero-lead {
-      font-size: 1.08rem;
-      color: #b5b5b5;
-      max-width: 48ch;
-    }
-
-    .meta-panel {
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .meta-row {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+    .controls {
       display: flex;
-      align-items: center;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .meta-row:last-child {
-      border-bottom: none;
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
-    .edu-logo {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      background: #000;
-      border: 1px solid var(--border);
-      padding: 4px;
-      flex-shrink: 0;
-    }
-
-    .meta-label {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    /* Featured Exoskeleton CAD (Scroll-linked UI) */
-    .exo-section {
-      padding: 96px 0;
-      background: #0b0b0b;
-    }
-
-    .exo-stage {
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 45%, #1a0b0c 0%, #090909 70%);
-      height: 480px;
-      position: relative;
-      overflow: hidden;
-      transform: scale(var(--exo-scale, 0.96));
-      transition: border-color 0.25s ease;
-    }
-
-    .exo-stage:hover {
-      border-color: var(--red-dim);
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     model-viewer {
       width: 100%;
-      height: 100%;
-      background: transparent;
+      height: 430px;
+      background: radial-gradient(circle at 50% 35%, #1d1417 0%, #0d0d10 72%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
       --poster-color: transparent;
     }
 
-    .exo-hud {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .exo-hud span strong {
-      color: var(--red);
-      font-weight: 500;
-    }
-
-    .exo-details {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .exo-details h3 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .exo-details p {
-      color: #b5b5b5;
-      font-size: 0.98rem;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 11px 18px;
-      border: 1px solid var(--red);
-      color: var(--ink);
-      background: transparent;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      border-color: var(--border);
+    .hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--ink);
-      background: transparent;
-      color: var(--ink);
-    }
-
-    /* Projects Grid */
-    .projects-grid {
+    .stack {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 14px;
     }
 
-    .card {
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .edu-row {
       display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .card:hover {
-      border-color: var(--red);
-      transform: translateY(-2px);
-    }
-
-    .card-media {
-      aspect-ratio: 16 / 10;
-      background: #141414;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Blurred ongoing card (PART Landing Gear) */
-    .card-blurred .card-media img {
-      filter: blur(14px) brightness(0.6);
-      transform: scale(1.08);
-    }
-
-    .lock-badge {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: rgba(8, 8, 8, 0.35);
+      gap: 14px;
+    }
+
+    .edu-row img {
+      width: 64px;
+      height: 40px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 4px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .proj {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
       gap: 6px;
     }
 
-    .lock-badge span {
-      color: var(--red);
-      border: 1px solid var(--red);
-      padding: 4px 10px;
-      background: rgba(8, 8, 8, 0.8);
-    }
+    .proj strong { font-size: 1rem; }
+    .proj small { color: var(--muted); }
 
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-meta {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .card-desc {
-      font-size: 0.92rem;
-      color: #a8a8a8;
-      margin-bottom: 16px;
-    }
-
-    .card-link {
-      margin-top: auto;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--red);
-    }
-
-    /* Community */
-    .community-box {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .community-box p {
-      color: #b5b5b5;
-      font-size: 0.98rem;
-    }
-
-    .community-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #141414;
-      display: block;
-    }
-
-    /* Philosophy */
-    .philosophy-quote {
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      max-width: 28ch;
-      margin-bottom: 20px;
-      border-left: 3px solid var(--red);
-      padding-left: 20px;
-    }
-
-    .philosophy-body {
-      color: #b5b5b5;
-      max-width: 64ch;
-      font-size: 1rem;
-    }
-
-    /* Detail Page View (opens when clicking a project) */
-    #detail-view {
+    .drawer {
+      margin-top: 18px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px;
       display: none;
-      padding: 64px 0 96px;
-      min-height: 80vh;
     }
 
-    .detail-header {
-      margin-bottom: 36px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-    }
-
-    .detail-hero-img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: 32px;
-      display: block;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 40px;
-    }
-
-    .detail-specs {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      align-self: start;
-    }
-
-    .spec-item {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .spec-item:last-child {
-      border-bottom: none;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid,
-      .exo-details,
-      .projects-grid,
-      .community-box,
-      .detail-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .exo-stage {
-        height: 360px;
-      }
-
-      section {
-        padding: 64px 0;
-      }
-    }
+    .drawer.open { display: block; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav-inner">
-      <a href="#home" class="brand" onclick="showMain()">
-        <span class="brand-dot"></span>Anish Raj
-      </a>
-      <nav>
-        <a href="#home" onclick="showMain()">Home</a>
-        <a href="#projects" onclick="showMain()">Projects</a>
-        <a href="#community" onclick="showMain()">Community</a>
-      </nav>
-    </div>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="brand">Anish <span>Raj</span></div>
+      <div class="meta-bar">Mechanical Engineering · CAD, Dynamics &amp; Controls</div>
+    </header>
 
-  <!-- MAIN SITE VIEW -->
-  <main id="main-view">
-    <!-- HOME -->
-    <section id="home" class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="kicker">Mechanical Engineering Portfolio</span>
-          <h1>Anish Raj</h1>
-          <p class="hero-lead">
-            Designing mechanisms, robotics hardware, and simulation-driven systems
-            from first principles. Currently studying engineering at Purdue.
-          </p>
-        </div>
-
-        <div class="meta-panel">
-          <div class="meta-row">
-            <!-- Place your Purdue logo at assets/purdue-logo.png -->
-            <img
-              src="assets/purdue-logo.png"
-              alt="Purdue University logo"
-              class="edu-logo"
-            />
-            <div>
-              <span class="meta-label">Education</span>
-              <span class="meta-value">Purdue University — Mechanical Engineering</span>
-            </div>
-          </div>
-          <div class="meta-row">
-            <div>
-              <span class="meta-label">Locations</span>
-              <span class="meta-value">West Lafayette, IN &nbsp;/&nbsp; San Jose, CA</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED EXOSKELETON CAD -->
-    <section class="exo-section" id="exoskeleton">
-      <div class="wrap">
-        <span class="kicker">Featured Project · Interactive 3D CAD</span>
-        <div class="exo-stage" id="exo-stage">
-          <div class="exo-hud">
-            <span><strong>00</strong> / Exoskeleton Assembly</span>
-            <span>Drag to rotate · Scroll to zoom</span>
-          </div>
-          <!-- Drop your exported .glb model at assets/exoskeleton.glb -->
-          <model-viewer
-            src="assets/exoskeleton.glb"
-            alt="3D CAD model of exoskeleton"
-            camera-controls
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="18deg"
-            shadow-intensity="1"
-            exposure="0.9"
-          ></model-viewer>
-        </div>
-
-        <div class="exo-details">
+    <section class="grid-top">
+      <div class="card">
+        <div class="viewer-head">
           <div>
-            <h3>Exoskeleton CAD</h3>
-            <p>
-              My flagship mechanical design project—built around joint ergonomics,
-              structural load paths, and compact actuator packaging. Rotate the CAD
-              assembly above to inspect the linkage layout and geometry.
-            </p>
-            <button class="btn" onclick="openProject('exoskeleton')">
-              View Full Project →
-            </button>
+            <div class="eyebrow">Interactive 3D Assembly</div>
+            <h1 style="margin:2px 0 0;font-size:1.15rem;">Leg Exoskeleton</h1>
           </div>
-          <div class="meta-panel">
-            <div class="meta-row">
-              <div>
-                <span class="meta-label">Role</span>
-                <span class="meta-value">Lead Mechanical Designer</span>
-              </div>
+          <div class="controls">
+            <button id="btn-swivel" class="active" type="button">Leg Swivel: ON</button>
+            <button id="btn-free" type="button">Free Orbit</button>
+            <button id="btn-reset" type="button">Reset View</button>
+          </div>
+        </div>
+
+        <!--
+          camera-orbit="azimuth elevation radius":
+          - elevation is locked to 78deg (near horizontal) so it swivels around the leg
+            instead of dipping over the top.
+          - min/max polar angle keeps the camera level around the standing leg.
+        -->
+        <model-viewer
+          id="exo-viewer"
+          src="assets/exoskeleton.glb"
+          alt="3D CAD model of leg exoskeleton"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="28deg"
+          camera-orbit="0deg 78deg auto"
+          min-camera-orbit="-Infinity 72deg auto"
+          max-camera-orbit="Infinity 84deg auto"
+          interaction-prompt="none"
+          shadow-intensity="1"
+        ></model-viewer>
+
+        <div class="hint">
+          Drag left/right to swivel around the leg; scroll to zoom. Toggle <strong>Free Orbit</strong> if you want to inspect from above or below.
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="eyebrow">Education</div>
+          <div class="edu-row" style="margin-top:10px;">
+            <img src="assets/purdue-logo.png" alt="Purdue University logo" />
+            <div>
+              <div style="font-weight:700;">Purdue University — Mechanical Engineering</div>
+              <div style="color:var(--muted);font-size:0.88rem;">West Lafayette, IN</div>
             </div>
-            <div class="meta-row">
-              <div>
-                <span class="meta-label">Tools</span>
-                <span class="meta-value">CAD / Parametric Modeling / FEA</span>
-              </div>
-            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Locations</div>
+          <div style="margin-top:8px;font-weight:600;">West Lafayette, IN / San Jose, CA</div>
+          <div style="color:var(--muted);font-size:0.88rem;margin-top:4px;">
+            Click any project below to inspect notes.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS GRID -->
-    <section id="projects">
-      <div class="wrap">
-        <span class="kicker">Archive</span>
-        <h2>Projects</h2>
-
-        <div class="projects-grid">
-          <!-- 1. Dynamometer -->
-          <article class="card" onclick="openProject('dynamometer')">
-            <div class="card-media">
-              <img src="assets/dynamometer.jpg" alt="Motor Dynamometer Bench" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span>01</span><span>Purdue VIP</span></div>
-              <h3 class="card-title">Motor Characterization Dynamometer</h3>
-              <p class="card-desc">
-                Active-load test bench pairing Teknic servo motors, GaN inverters, and a
-                4-inch cycloidal gearbox to map torque, speed, and efficiency in 3D.
-              </p>
-              <span class="card-link">Open details →</span>
-            </div>
-          </article>
-
-          <!-- 2. PART Landing Gear (Ongoing / Blurred) -->
-          <article class="card card-blurred" onclick="openProject('landing-gear')">
-            <div class="card-media">
-              <img src="assets/landing-gear.jpg" alt="PART Landing Gear (Ongoing)" />
-              <div class="lock-badge">
-                <span>Ongoing</span>
-                Details blurred while in development
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span>02</span><span>Purdue Aerial Robotics</span></div>
-              <h3 class="card-title">PART Retractable Landing Gear</h3>
-              <p class="card-desc">
-                Parametric 3D-folding retractable gear mechanism. Currently in active
-                iteration and testing.
-              </p>
-              <span class="card-link">Status →</span>
-            </div>
-          </article>
-
-          <!-- 3. Synopsys Project -->
-          <article class="card" onclick="openProject('synopsys')">
-            <div class="card-media">
-              <img src="assets/synopsys.jpg" alt="Synopsys Project" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span>03</span><span>Research / Competition</span></div>
-              <h3 class="card-title">Synopsys Engineering Project</h3>
-              <p class="card-desc">
-                Independent engineering design and testing project developed for the
-                Synopsys Championship.
-              </p>
-              <span class="card-link">Open details →</span>
-            </div>
-          </article>
-
-          <!-- 4. VEX Robotics -->
-          <article class="card" onclick="openProject('vex')">
-            <div class="card-media">
-              <img src="assets/vex.jpg" alt="VEX Robotics Barcbots 11101" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span>04</span><span>Barcbots 11101</span></div>
-              <h3 class="card-title">VEX Robotics</h3>
-              <p class="card-desc">
-                Competition robot subsystems including a compact C-channel odometry pod
-                and pneumatic piston linkages.
-              </p>
-              <span class="card-link">Open details →</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMUNITY -->
-    <section id="community">
-      <div class="wrap">
-        <span class="kicker">Outreach</span>
-        <h2>Community</h2>
-        <div class="community-box">
-          <div>
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Boost Robotics</h3>
-            <p>
-              Mentoring and expanding access to hands-on robotics engineering through
-              Boost Robotics—helping younger students get comfortable with CAD,
-              mechanical fabrication, and iterative problem-solving.
-            </p>
-          </div>
-          <img
-            src="assets/boost-robotics.jpg"
-            alt="Boost Robotics outreach"
-            class="community-img"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- PHILOSOPHY -->
-    <section id="philosophy" style="border-bottom: none;">
-      <div class="wrap">
-        <span class="kicker">My Design Philosophy</span>
-        <p class="philosophy-quote">
-          Understand the physics first, strip out what isn't needed, and verify every
-          assumption on real hardware.
-        </p>
-        <p class="philosophy-body">
-          Good mechanical design isn't about making a CAD model look complicated—it's
-          about clean load paths, clear tolerances, and knowing why a part will survive
-          before you ever send it to a machine shop. I like to keep designs simple,
-          testable, and grounded in first-principles math.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <!-- IN-DEPTH PROJECT DETAIL VIEW -->
-  <div id="detail-view">
-    <div class="wrap">
-      <button class="btn btn-ghost" onclick="showMain()" style="margin-bottom: 28px;">
-        ← Back to Portfolio
+    <section class="projects">
+      <button class="proj" type="button" data-title="Motor Characterization Dynamometer" data-body="Active load bench pairing coupled servo motors, GaN inverters, and C2000 control to map torque, speed, and efficiency.">
+        <span class="eyebrow">Powertrains</span>
+        <strong>Dynamometer Test Bench</strong>
+        <small>assets/dynamometer.jpg</small>
       </button>
-      <div class="detail-header">
-        <span class="kicker" id="d-kicker">Project</span>
-        <h1 id="d-title" style="font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 10px;"></h1>
-        <p id="d-subtitle" style="color: #b5b5b5; max-width: 60ch;"></p>
-      </div>
+      <button class="proj" type="button" data-title="Retractable Landing Gear" data-body="Parametric folding gear mechanism with trailing-link geometry and touchdown dampening checks.">
+        <span class="eyebrow">Aerospace</span>
+        <strong>Landing Gear Linkage</strong>
+        <small>assets/landing-gear.jpg</small>
+      </button>
+      <button class="proj" type="button" data-title="Robotics & Competitions" data-body="Mechanical subsystems, FEA validation, and competition builds.">
+        <span class="eyebrow">Systems</span>
+        <strong>VEX &amp; Synopsys Builds</strong>
+        <small>assets/vex.jpg · assets/synopsys.jpg</small>
+      </button>
+    </section>
 
-      <img id="d-img" src="" alt="" class="detail-hero-img" />
-
-      <div class="detail-grid">
-        <div>
-          <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Overview</h3>
-          <p id="d-body" style="color: #c8c8c8; white-space: pre-line;"></p>
-        </div>
-        <div class="detail-specs" id="d-specs"></div>
+    <aside id="drawer" class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h2 id="drawer-title" style="margin:0;font-size:1.1rem;"></h2>
+        <button id="drawer-close" type="button">Close</button>
       </div>
-    </div>
+      <p id="drawer-body" style="margin:10px 0 0;color:var(--muted);"></p>
+    </aside>
   </div>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© 2026 Anish Raj</span>
-      <span>West Lafayette, IN · San Jose, CA</span>
-    </div>
-  </footer>
-
   <script>
-    const PROJECTS = {
-      exoskeleton: {
-        kicker: "Featured Project",
-        title: "Exoskeleton CAD",
-        subtitle: "Flagship mechanical design and ergonomic linkage assembly.",
-        img: "assets/exoskeleton.jpg",
-        body:
-          "Replace this paragraph with your full exoskeleton breakdown: your design goals, actuator sizing, material choices, and what you learned iterating through the CAD assembly.\n\nYou can also add extra screenshots or FEA results in assets/ and link them right here.",
-        specs: [
-          ["Focus", "Exoskeleton / Kinematics"],
-          ["Status", "Featured Showcase"],
-          ["Tools", "3D CAD, Structural Analysis"],
-        ],
-      },
-      dynamometer: {
-        kicker: "01 · Purdue VIP",
-        title: "Motor Characterization Dynamometer",
-        subtitle: "Active-load bench and 4-inch cycloidal gearbox testing.",
-        img: "assets/dynamometer.jpg",
-        body:
-          "Developing a motor characterization dynamometer test platform using a TI 2MTR-DYNO kit, coupled Teknic servo motors, BOOSTXL-3PHGANINV GaN inverters, and a LAUNCHXL-F28379D microcontroller.\n\nThe setup maps torque, speed, and efficiency in 3D and measures output RPM and efficiency across an attached 4-inch SolidWorks cycloidal gearbox.",
-        specs: [
-          ["Team", "Purdue VIP — Powertrains & Autonomous Vehicular Engineering"],
-          ["Hardware", "TI C2000, GaN Inverters, Teknic Servos"],
-          ["Gearbox", "4-in Housing Cycloidal Drive"],
-        ],
-      },
-      "landing-gear": {
-        kicker: "02 · Ongoing",
-        title: "PART Retractable Landing Gear",
-        subtitle: "In active development — public visuals intentionally blurred.",
-        img: "assets/landing-gear.jpg",
-        body:
-          "Designing a parametric 3D-folding retractable landing gear mechanism for the Purdue Aerial Robotics Team in Onshape.\n\nFull geometry, drawings, and load calculations will be published here after the design review and testing phase.",
-        specs: [
-          ["Team", "Purdue Aerial Robotics Team"],
-          ["CAD", "Onshape (Variable Studio)"],
-          ["Status", "Ongoing / Blurred"],
-        ],
-      },
-      synopsys: {
-        kicker: "03 · Research",
-        title: "Synopsys Engineering Project",
-        subtitle: "Synopsys Championship engineering design and validation.",
-        img: "assets/synopsys.jpg",
-        body:
-          "Replace this paragraph with the summary, methodology, testing data, and results from your Synopsys project.",
-        specs: [
-          ["Event", "Synopsys Championship"],
-          ["Location", "San Jose, CA"],
-          ["Status", "Completed"],
-        ],
-      },
-      vex: {
-        kicker: "04 · Barcbots 11101",
-        title: "VEX Robotics",
-        subtitle: "High school competition robotics subsystems and mechanisms.",
-        img: "assets/vex.jpg",
-        body:
-          "Designed and built competition subsystems for Barcbots 11101, including a compact C-channel odometry pod with a custom plastic side plate and pneumatic piston linkages.",
-        specs: [
-          ["Team", "Barcbots 11101"],
-          ["Subsystems", "Odometry Pod, Pneumatics"],
-          ["Status", "Completed"],
-        ],
-      },
-    };
+    const viewer = document.getElementById('exo-viewer');
+    const btnSwivel = document.getElementById('btn-swivel');
+    const btnFree = document.getElementById('btn-free');
+    const btnReset = document.getElementById('btn-reset');
 
-    function openProject(id) {
-      const p = PROJECTS[id];
-      if (!p) return;
-      document.getElementById("d-kicker").textContent = p.kicker;
-      document.getElementById("d-title").textContent = p.title;
-      document.getElementById("d-subtitle").textContent = p.subtitle;
-      const img = document.getElementById("d-img");
-      img.src = p.img;
-      img.alt = p.title;
-      img.style.filter = id === "landing-gear" ? "blur(18px) brightness(0.6)" : "none";
-      document.getElementById("d-body").textContent = p.body;
+    const SWIVEL_MIN_POLAR = '72deg';
+    const SWIVEL_MAX_POLAR = '84deg';
+    const DEFAULT_ORBIT = '0deg 78deg auto';
 
-      document.getElementById("d-specs").innerHTML = p.specs
-        .map(
-          ([k, v]) =>
-            `<div class="spec-item"><span class="meta-label">${k}</span><span class="meta-value">${v}</span></div>`
-        )
-        .join("");
+    let swivelMode = true;
+    let resumeTimer = null;
 
-      document.getElementById("main-view").style.display = "none";
-      document.getElementById("detail-view").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "instant" });
+    function setSwivelMode(enabled) {
+      swivelMode = enabled;
+      if (enabled) {
+        viewer.setAttribute('min-camera-orbit', `-Infinity ${SWIVEL_MIN_POLAR} auto`);
+        viewer.setAttribute('max-camera-orbit', `Infinity ${SWIVEL_MAX_POLAR} auto`);
+        viewer.cameraOrbit = DEFAULT_ORBIT;
+        viewer.autoRotate = true;
+        btnSwivel.classList.add('active');
+        btnSwivel.textContent = 'Leg Swivel: ON';
+        btnFree.classList.remove('active');
+      } else {
+        viewer.setAttribute('min-camera-orbit', '-Infinity 0deg auto');
+        viewer.setAttribute('max-camera-orbit', 'Infinity 180deg auto');
+        btnSwivel.classList.remove('active');
+        btnSwivel.textContent = 'Leg Swivel: OFF';
+        btnFree.classList.add('active');
+      }
     }
 
-    function showMain() {
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("main-view").style.display = "block";
-    }
+    btnSwivel.addEventListener('click', () => setSwivelMode(true));
+    btnFree.addEventListener('click', () => setSwivelMode(false));
 
-    // Subtle scroll-linked scale effect on the Exoskeleton 3D stage
-    const exoStage = document.getElementById("exo-stage");
-    window.addEventListener("scroll", () => {
-      if (!exoStage) return;
-      const rect = exoStage.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, 1 - Math.abs(rect.top + rect.height / 2 - vh / 2) / vh));
-      const scale = 0.94 + progress * 0.06;
-      exoStage.style.setProperty("--exo-scale", scale.toFixed(3));
+    btnReset.addEventListener('click', () => {
+      viewer.cameraOrbit = DEFAULT_ORBIT;
+      if (swivelMode) viewer.autoRotate = true;
     });
+
+    // Pause auto-spin while the user drags, then resume smoothly after 2.5s
+    viewer.addEventListener('camera-change', (e) => {
+      if (e.detail && e.detail.source === 'user-interaction') {
+        viewer.autoRotate = false;
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          if (swivelMode) viewer.autoRotate = true;
+        }, 2500);
+      }
+    });
+
+    const drawer = document.getElementById('drawer');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerClose = document.getElementById('drawer-close');
+
+    document.querySelectorAll('.proj').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        drawerTitle.textContent = btn.dataset.title;
+        drawerBody.textContent = btn.dataset.body;
+        drawer.classList.add('open');
+      });
+    });
+
+    drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
   </script>
 </body>
 </html>
