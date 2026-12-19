@@ -225,7 +225,9 @@
 
     .exo-stage {
       border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 45%, #1a0b0c 0%, #090909 70%);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 55%, #240c0e 0%, #090909 72%);
       height: 480px;
       position: relative;
       overflow: hidden;
@@ -582,7 +584,6 @@
 
         <div class="meta-panel">
           <div class="meta-row">
-            <!-- Place your Purdue logo at assets/purdue-logo.png -->
             <img
               src="assets/purdue-logo.png"
               alt="Purdue University logo"
@@ -609,34 +610,47 @@
         <div class="exo-toolbar">
           <span class="kicker" style="margin-bottom:0;">Featured Project · Interactive 3D CAD</span>
           <div class="exo-controls">
-            <button type="button" class="btn btn-sm btn-active" id="btn-swivel">Leg Swivel: ON</button>
+            <button type="button" class="btn btn-sm btn-active" id="btn-metal">Metallic Shader: ON</button>
             <button type="button" class="btn btn-sm btn-ghost" id="btn-flip">Flip Axis (90°)</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset">Reset View</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-zoom">Reset Zoom</button>
           </div>
         </div>
 
         <div class="exo-stage" id="exo-stage">
           <div class="exo-hud">
             <span><strong>00</strong> / Exoskeleton Assembly</span>
-            <span id="exo-mode-label">Swivel around vertical axis · Scroll to zoom</span>
+            <span id="exo-mode-label">Auto-swivel only · Scroll to zoom (auto-returns)</span>
           </div>
-          <!-- Drop your exported .glb model at assets/exoskeleton.glb -->
-          <!-- orientation="roll pitch yaw": pitch (-90deg) tilts the flat leg upright -->
+          <!--
+            - disable-orbit & disable-pan & disable-tap block dragging/rotating manually.
+            - camera-controls stays on strictly so wheel/pinch zoom works.
+            - min/max-camera-orbit lock the camera on a turntable ring around the leg.
+          -->
           <model-viewer
             id="exo-viewer"
             src="assets/exoskeleton.glb"
             alt="3D CAD model of exoskeleton"
             camera-controls
+            disable-orbit
+            disable-pan
+            disable-tap
             auto-rotate
             auto-rotate-delay="0"
-            rotation-per-second="22deg"
+            rotation-per-second="24deg"
             orientation="0 -90deg 0"
             camera-orbit="0deg 78deg auto"
-            min-camera-orbit="-Infinity 70deg auto"
-            max-camera-orbit="Infinity 86deg auto"
+            min-camera-orbit="-Infinity 78deg auto"
+            max-camera-orbit="Infinity 78deg auto"
+            field-of-view="45deg"
+            min-field-of-view="18deg"
+            max-field-of-view="55deg"
+            environment-image="neutral"
+            environment-intensity="1.35"
+            tone-mapping="aces"
+            exposure="1.05"
+            shadow-intensity="1.2"
+            shadow-softness="0.75"
             interaction-prompt="none"
-            shadow-intensity="1"
-            exposure="0.9"
           ></model-viewer>
         </div>
 
@@ -644,10 +658,9 @@
           <div>
             <h3>Exoskeleton CAD</h3>
             <p>
-              My flagship mechanical design project—built around joint ergonomics,
-              structural load paths, and compact actuator packaging. Drag to swivel
-              around the standing leg, or toggle <strong>Flip Axis</strong> if it lands
-              upside-down.
+              Flagship mechanical design rendered with ACES tone mapping, neutral studio
+              IBL reflections, and brushed-metal PBR overrides. Scroll to zoom in—once
+              you stop, the camera eases back out automatically.
             </p>
             <button class="btn" onclick="openProject('exoskeleton')">
               View Full Project →
@@ -678,7 +691,6 @@
         <h2>Projects</h2>
 
         <div class="projects-grid">
-          <!-- 1. Dynamometer -->
           <article class="card" onclick="openProject('dynamometer')">
             <div class="card-media">
               <img src="assets/dynamometer.jpg" alt="Motor Dynamometer Bench" />
@@ -694,7 +706,6 @@
             </div>
           </article>
 
-          <!-- 2. PART Landing Gear (Ongoing / Blurred) -->
           <article class="card card-blurred" onclick="openProject('landing-gear')">
             <div class="card-media">
               <img src="assets/landing-gear.jpg" alt="PART Landing Gear (Ongoing)" />
@@ -714,7 +725,6 @@
             </div>
           </article>
 
-          <!-- 3. Synopsys Project -->
           <article class="card" onclick="openProject('synopsys')">
             <div class="card-media">
               <img src="assets/synopsys.jpg" alt="Synopsys Project" />
@@ -730,7 +740,6 @@
             </div>
           </article>
 
-          <!-- 4. VEX Robotics -->
           <article class="card" onclick="openProject('vex')">
             <div class="card-media">
               <img src="assets/vex.jpg" alt="VEX Robotics Barcbots 11101" />
@@ -919,75 +928,55 @@
       document.getElementById("main-view").style.display = "block";
     }
 
-    // Leg swivel + pitch-based vertical orientation controls
+    // Exoskeleton 3D controls: metallic PBR override, axis flip, zoom-only + auto-return
     const viewer = document.getElementById("exo-viewer");
-    const btnSwivel = document.getElementById("btn-swivel");
+    const btnMetal = document.getElementById("btn-metal");
     const btnFlip = document.getElementById("btn-flip");
-    const btnReset = document.getElementById("btn-reset");
-    const modeLabel = document.getElementById("exo-mode-label");
+    const btnResetZoom = document.getElementById("btn-reset-zoom");
 
     const ORIENTATIONS = ["0 -90deg 0", "0 90deg 0", "0 0 -90deg", "0 0 90deg"];
     let orientIndex = 0;
-    let swivelEnabled = true;
-    let resumeTimer = null;
 
-    function applySwivelMode() {
-      if (swivelEnabled) {
-        viewer.setAttribute("min-camera-orbit", "-Infinity 70deg auto");
-        viewer.setAttribute("max-camera-orbit", "Infinity 86deg auto");
-        viewer.cameraOrbit = "0deg 78deg auto";
-        viewer.autoRotate = true;
-        btnSwivel.textContent = "Leg Swivel: ON";
-        btnSwivel.classList.add("btn-active");
-        btnSwivel.classList.remove("btn-ghost");
-        modeLabel.textContent = "Swivel around vertical axis · Scroll to zoom";
-      } else {
-        viewer.setAttribute("min-camera-orbit", "-Infinity 0deg auto");
-        viewer.setAttribute("max-camera-orbit", "Infinity 180deg auto");
-        btnSwivel.textContent = "Leg Swivel: OFF (Free Orbit)";
-        btnSwivel.classList.remove("btn-active");
-        btnSwivel.classList.add("btn-ghost");
-        modeLabel.textContent = "Free 3D orbit · Scroll to zoom";
-      }
+    const DEFAULT_FOV = 45;
+    const ZOOM_RETURN_DELAY_MS = 1600;
+    let lastZoomTime = 0;
+    let savedMaterials = null;
+    let metallicEnabled = true;
+
+    function captureOriginalMaterials() {
+      if (!viewer.model || savedMaterials) return;
+      savedMaterials = viewer.model.materials.map((mat) => {
+        const pbr = mat.pbrMetallicRoughness;
+        return {
+          mat,
+          baseColor: [...pbr.baseColorFactor],
+          metallic: pbr.metallicFactor,
+          roughness: pbr.roughnessFactor,
+        };
+      });
     }
 
-    btnSwivel.addEventListener("click", () => {
-      swivelEnabled = !swivelEnabled;
-      applySwivelMode();
-    });
+    function applyMetallicShader(enabled) {
+      metallicEnabled = enabled;
+      captureOriginalMaterials();
+      if (!savedMaterials) return;
 
-    btnFlip.addEventListener("click", () => {
-      orientIndex = (orientIndex + 1) % ORIENTATIONS.length;
-      viewer.setAttribute("orientation", ORIENTATIONS[orientIndex]);
-    });
+      for (const entry of savedMaterials) {
+        const pbr = entry.mat.pbrMetallicRoughness;
+        if (!enabled) {
+          pbr.setBaseColorFactor(entry.baseColor);
+          pbr.setMetallicFactor(entry.metallic);
+          pbr.setRoughnessFactor(entry.roughness);
+          continue;
+        }
 
-    btnReset.addEventListener("click", () => {
-      orientIndex = 0;
-      viewer.setAttribute("orientation", ORIENTATIONS[0]);
-      viewer.cameraOrbit = "0deg 78deg auto";
-      if (swivelEnabled) viewer.autoRotate = true;
-    });
-
-    viewer.addEventListener("camera-change", (e) => {
-      if (e.detail && e.detail.source === "user-interaction") {
-        viewer.autoRotate = false;
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(() => {
-          if (swivelEnabled) viewer.autoRotate = true;
-        }, 2500);
-      }
-    });
-
-    // Subtle scroll-linked scale effect on the Exoskeleton 3D stage
-    const exoStage = document.getElementById("exo-stage");
-    window.addEventListener("scroll", () => {
-      if (!exoStage) return;
-      const rect = exoStage.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, 1 - Math.abs(rect.top + rect.height / 2 - vh / 2) / vh));
-      const scale = 0.94 + progress * 0.06;
-      exoStage.style.setProperty("--exo-scale", scale.toFixed(3));
-    });
-  </script>
-</body>
-</html>
+        const [r, g, b, a] = entry.baseColor;
+        const isRedAccent = r > 0.55 && g < 0.25 && b < 0.25;
+        if (isRedAccent) {
+          // Anodized crimson aluminum
+          pbr.setBaseColorFactor([0.78, 0.08, 0.12, a]);
+          pbr.setMetallicFactor(0.88);
+          pbr.setRoughnessFactor(0.26);
+        } else {
+          // Brushed titanium / machined steel
+          pbr.setBaseColorFactor([0.76
